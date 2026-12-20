@@ -1,0 +1,1626 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TASKNOVA – Version 1.0 | Dark Premium Neon Aurora</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --bg-main: #101322;
+      --bg-secondary: #191D30;
+      --bg-card: #22263B;
+      --neon-violet: #9875FF;
+      --electric-cyan: #42C9E9;
+      --soft-purple: #BBA7FF;
+      --premium-gold: #F4C66B;
+      --text-primary: #FFFFFF;
+      --text-secondary: #A9AFC5;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #0b0d18;
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(152, 117, 255, 0.22), transparent 36%),
+        radial-gradient(circle at 90% 18%, rgba(66, 201, 233, 0.16), transparent 34%),
+        radial-gradient(circle at 50% 92%, rgba(187, 167, 255, 0.10), transparent 40%),
+        var(--bg-main);
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.65);
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: rgba(34, 38, 59, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(187, 167, 255, 0.16);
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(6, 8, 18, 0.45);
+    }
+
+    .glass-card-strong {
+      background: linear-gradient(145deg, rgba(34, 38, 59, 0.92), rgba(25, 29, 48, 0.92));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(152, 117, 255, 0.32);
+      border-radius: 20px;
+      box-shadow: 0 14px 36px rgba(10, 12, 24, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-aurora {
+      background: linear-gradient(135deg, #9875FF 0%, #6E6BFF 50%, #42C9E9 100%);
+      color: #FFFFFF;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 22px rgba(152, 117, 255, 0.34);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-aurora:hover {
+      box-shadow: 0 10px 26px rgba(66, 201, 233, 0.36);
+    }
+
+    .btn-aurora:active {
+      transform: scale(0.97);
+    }
+
+    .coin-orb {
+      background: linear-gradient(145deg, #FFE29A 0%, #F4C66B 52%, #C98C2B 100%);
+      box-shadow: 0 4px 14px rgba(244, 198, 107, 0.32), inset 0 1px 2px rgba(255, 255, 255, 0.7);
+    }
+
+    .aurora-input {
+      background: rgba(16, 19, 34, 0.8);
+      border: 1px solid rgba(169, 175, 197, 0.22);
+      color: #FFFFFF;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .aurora-input:focus {
+      outline: none;
+      border-color: #42C9E9;
+      box-shadow: 0 0 0 3px rgba(66, 201, 233, 0.18);
+    }
+
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-screen {
+      animation: screenIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, 14px) scale(0.96); }
+      to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+    .animate-toast {
+      animation: toastIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes splashPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 18px rgba(152, 117, 255, 0.55)); }
+      50% { transform: scale(1.06); filter: drop-shadow(0 0 28px rgba(66, 201, 233, 0.65)); }
+    }
+    .animate-splash-logo {
+      animation: splashPulse 2s ease-in-out infinite;
+    }
+
+    .nav-logo-badge {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.22s ease;
+    }
+    .nav-logo-badge.active {
+      transform: translateY(-2px) scale(1.06);
+      box-shadow: 0 6px 18px rgba(152, 117, 255, 0.38);
+    }
+
+    .task-locked {
+      border-color: rgba(169, 175, 197, 0.22) !important;
+      background: rgba(25, 29, 48, 0.68) !important;
+    }
+
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(152, 117, 255, 0.35); border-radius: 999px; }
+  </style>
+</head>
+<body>
+  <div id="app" class="app-shell flex flex-col">
+    <div id="splashScreen" class="fixed inset-0 z-50 flex items-center justify-center bg-[#0b0d18]">
+      <div class="w-full max-w-[440px] h-full flex flex-col items-center justify-between px-6 py-12 relative overflow-hidden"
+           style="background: radial-gradient(circle at 20% 20%, rgba(152,117,255,0.28), transparent 42%), radial-gradient(circle at 82% 78%, rgba(66,201,233,0.22), transparent 40%), #101322;">
+        <div class="text-[11px] uppercase tracking-[0.26em] text-[#BBA7FF]/80 font-semibold">Version 1.0 • Aurora</div>
+
+        <div class="flex flex-col items-center text-center space-y-5">
+          <div class="w-24 h-24 rounded-3xl flex items-center justify-center animate-splash-logo glass-card-strong border border-[#9875FF]/50">
+            <svg viewBox="0 0 64 64" class="w-14 h-14" fill="none">
+              <defs>
+                <linearGradient id="splashGrad" x1="0" y1="0" x2="64" y2="64">
+                  <stop offset="0%" stop-color="#9875FF"/>
+                  <stop offset="55%" stop-color="#BBA7FF"/>
+                  <stop offset="100%" stop-color="#42C9E9"/>
+                </linearGradient>
+              </defs>
+              <path d="M32 6L52 18V46L32 58L12 46V18L32 6Z" stroke="url(#splashGrad)" stroke-width="3" fill="rgba(152,117,255,0.14)"/>
+              <path d="M32 16L36.8 27.2L48 32L36.8 36.8L32 48L27.2 36.8L16 32L27.2 27.2L32 16Z" fill="url(#splashGrad)"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-3xl font-black tracking-tight text-white">TASK<span class="text-[#42C9E9]">NOVA</span></h1>
+            <p class="text-xs text-[#A9AFC5] mt-1.5">Dark Premium Neon Aurora Rewards</p>
+          </div>
+        </div>
+
+        <div class="w-full max-w-[240px] space-y-2.5">
+          <div class="flex items-center justify-between text-[11px] font-medium text-[#A9AFC5]">
+            <span id="splashStatus">Initializing Aurora engine...</span>
+            <span id="splashPercent" class="text-[#42C9E9] font-bold">0%</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+            <div id="splashBar" class="h-full rounded-full transition-all duration-150"
+                 style="width: 0%; background: linear-gradient(90deg, #9875FF, #42C9E9);"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main id="mainContent" class="flex-1 pb-24"></main>
+
+    <nav id="bottomNav" class="hidden fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] z-30 px-3 pb-3 pt-1">
+      <div class="glass-card-strong px-2 py-2 flex items-center justify-around border border-[#BBA7FF]/25">
+        <button type="button" data-nav="home" class="nav-btn flex flex-col items-center gap-1 flex-1 py-1 rounded-xl transition">
+          <div class="nav-logo-badge" data-badge="home">
+            <svg viewBox="0 0 36 36" class="w-full h-full absolute inset-0" fill="none">
+              <rect x="1" y="1" width="34" height="34" rx="11" fill="rgba(152,117,255,0.16)" stroke="rgba(187,167,255,0.35)" stroke-width="1.2"/>
+              <path d="M18 8L27 15.5V26.5C27 27.3 26.3 28 25.5 28H10.5C9.7 28 9 27.3 9 26.5V15.5L18 8Z" fill="rgba(152,117,255,0.28)" stroke="#BBA7FF" stroke-width="1.4"/>
+              <path d="M15 28V20H21V28" stroke="#42C9E9" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="text-[10px] font-bold tracking-wide" data-label="home">Home</span>
+        </button>
+
+        <button type="button" data-nav="tasks" class="nav-btn flex flex-col items-center gap-1 flex-1 py-1 rounded-xl transition">
+          <div class="nav-logo-badge" data-badge="tasks">
+            <svg viewBox="0 0 36 36" class="w-full h-full absolute inset-0" fill="none">
+              <rect x="1" y="1" width="34" height="34" rx="11" fill="rgba(66,201,233,0.14)" stroke="rgba(66,201,233,0.35)" stroke-width="1.2"/>
+              <path d="M11 11H25V25H11V11Z" rx="4" fill="rgba(66,201,233,0.18)" stroke="#42C9E9" stroke-width="1.4"/>
+              <path d="M14.5 18L17 20.5L22 15.2" stroke="#F4C66B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="text-[10px] font-bold tracking-wide" data-label="tasks">Tasks</span>
+        </button>
+
+        <button type="button" data-nav="wallet" class="nav-btn flex flex-col items-center gap-1 flex-1 py-1 rounded-xl transition">
+          <div class="nav-logo-badge" data-badge="wallet">
+            <svg viewBox="0 0 36 36" class="w-full h-full absolute inset-0" fill="none">
+              <rect x="1" y="1" width="34" height="34" rx="11" fill="rgba(244,198,107,0.14)" stroke="rgba(244,198,107,0.38)" stroke-width="1.2"/>
+              <rect x="8.5" y="11" width="19" height="14" rx="3.5" fill="rgba(244,198,107,0.22)" stroke="#F4C66B" stroke-width="1.4"/>
+              <circle cx="22.5" cy="18" r="2.2" fill="#42C9E9"/>
+            </svg>
+          </div>
+          <span class="text-[10px] font-bold tracking-wide" data-label="wallet">Wallet</span>
+        </button>
+
+        <button type="button" data-nav="profile" class="nav-btn flex flex-col items-center gap-1 flex-1 py-1 rounded-xl transition">
+          <div class="nav-logo-badge" data-badge="profile">
+            <svg viewBox="0 0 36 36" class="w-full h-full absolute inset-0" fill="none">
+              <rect x="1" y="1" width="34" height="34" rx="11" fill="rgba(187,167,255,0.16)" stroke="rgba(187,167,255,0.38)" stroke-width="1.2"/>
+              <circle cx="18" cy="13.5" r="4.2" fill="rgba(152,117,255,0.3)" stroke="#BBA7FF" stroke-width="1.4"/>
+              <path d="M10.5 26C11.4 21.8 14.3 19.8 18 19.8C21.7 19.8 24.6 21.8 25.5 26" stroke="#42C9E9" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="text-[10px] font-bold tracking-wide" data-label="profile">Profile</span>
+        </button>
+      </div>
+    </nav>
+
+    <div id="modalRoot" class="hidden fixed inset-0 z-40 flex items-center justify-center bg-black/70 backdrop-blur-sm px-4"></div>
+    <div id="toastRoot" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none w-full max-w-[390px] px-4"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'tasknova_v1_state';
+    const TASK_IDS = ['quiz', 'math', 'science', 'daily'];
+
+    function getLocalTodayKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getTimeUntilTomorrow() {
+      const now = new Date();
+      const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0);
+      const diffMs = Math.max(0, tomorrow.getTime() - now.getTime());
+      const totalSec = Math.floor(diffMs / 1000);
+      const hrs = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+      const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+      const secs = String(totalSec % 60).padStart(2, '0');
+      return `${hrs}:${mins}:${secs}`;
+    }
+
+    const DAILY_REWARDS = [20, 50, 80, 110, 140, 170, 200];
+
+    const ALLOWED_EMAIL_DOMAINS = [
+      'gmail.com', 'googlemail.com', 'outlook.com', 'hotmail.com', 'live.com',
+      'yahoo.com', 'yahoo.in', 'icloud.com', 'me.com', 'proton.me', 'protonmail.com',
+      'zoho.com', 'aol.com', 'rediffmail.com', 'gmx.com'
+    ];
+
+    const BLOCKED_TEMP_KEYWORDS = [
+      'tempmail', 'temp-mail', '10minutemail', 'guerrillamail', 'mailinator',
+      'throwaway', 'yopmail', 'fakeinbox', 'trashmail', 'dispostable',
+      'sharklasers', 'getnada', 'maildrop', 'mohmal', 'burnermail'
+    ];
+
+    const QUIZ_BANK = [
+      { id: 'q1', q: 'Which data structure operates on a Last-In, First-Out (LIFO) principle?', options: ['Queue', 'Stack', 'Hash Map', 'Binary Tree'], answer: 1, explain: 'A stack pushes and pops elements from the top, making it LIFO.' },
+      { id: 'q2', q: 'What does HTTP status code 404 represent?', options: ['Unauthorized', 'Server Timeout', 'Resource Not Found', 'Created'], answer: 2, explain: '404 indicates that the requested resource could not be found on the server.' },
+      { id: 'q3', q: 'Which protocol secures web traffic with TLS encryption?', options: ['FTP', 'SMTP', 'HTTPS', 'Telnet'], answer: 2, explain: 'HTTPS encrypts communication between client and server using TLS/SSL.' },
+      { id: 'q4', q: 'In Big-O notation, what is the average lookup time of a hash table?', options: ['O(1)', 'O(n log n)', 'O(n²)', 'O(log n)'], answer: 0, explain: 'Hash tables compute a bucket index directly, giving O(1) average lookup.' },
+      { id: 'q5', q: 'Which language runs natively inside web browsers?', options: ['Rust', 'JavaScript', 'C++', 'Go'], answer: 1, explain: 'JavaScript is the standard scripting language supported natively by browsers.' },
+      { id: 'q6', q: 'Which HTTP method is typically used to update an existing resource?', options: ['GET', 'PUT', 'HEAD', 'OPTIONS'], answer: 1, explain: 'PUT (or PATCH) is used to update existing resources on a server.' },
+      { id: 'q7', q: 'What does DNS stand for?', options: ['Data Network Service', 'Domain Name System', 'Digital Node Server', 'Direct Name Sync'], answer: 1, explain: 'DNS translates human-readable domain names into IP addresses.' },
+      { id: 'q8', q: 'Which database type stores data in tables with rows and columns?', options: ['Document DB', 'Graph DB', 'Relational DB', 'Key-Value DB'], answer: 2, explain: 'Relational databases (SQL) organize data into structured tables.' },
+      { id: 'q9', q: 'What is the binary representation of decimal 10?', options: ['1010', '1001', '1100', '1110'], answer: 0, explain: '8 + 2 = 10, which is 1010 in binary.' },
+      { id: 'q10', q: 'Which CSS property controls the spacing inside an element’s border?', options: ['margin', 'padding', 'gap', 'outline'], answer: 1, explain: 'Padding creates space between an element’s content and its border.' },
+      { id: 'q11', q: 'Which data structure is best suited for Breadth-First Search (BFS)?', options: ['Stack', 'Queue', 'Heap', 'Set'], answer: 1, explain: 'BFS explores nodes level by level using a FIFO Queue.' },
+      { id: 'q12', q: 'What does API stand for?', options: ['App Protocol Index', 'Application Programming Interface', 'Automated Process Integration', 'Active Packet Input'], answer: 1, explain: 'APIs define how software components communicate with each other.' }
+    ];
+
+    const MATH_BANKS = {
+      easy: [
+        { id: 'me1', q: '24 + 38 = ?', options: ['52', '62', '64', '58'], answer: 1 },
+        { id: 'me2', q: '9 × 7 = ?', options: ['56', '72', '63', '69'], answer: 2 },
+        { id: 'me3', q: '120 ÷ 6 = ?', options: ['18', '24', '20', '16'], answer: 2 },
+        { id: 'me4', q: '85 - 29 = ?', options: ['56', '66', '54', '64'], answer: 0 },
+        { id: 'me5', q: '47 + 36 = ?', options: ['83', '81', '73', '85'], answer: 0 },
+        { id: 'me6', q: '12 × 8 = ?', options: ['84', '96', '92', '88'], answer: 1 },
+        { id: 'me7', q: '90 ÷ 5 = ?', options: ['16', '18', '20', '15'], answer: 1 },
+        { id: 'me8', q: '100 - 37 = ?', options: ['63', '67', '73', '53'], answer: 0 }
+      ],
+      medium: [
+        { id: 'mm1', q: '15% of 240 = ?', options: ['32', '36', '42', '28'], answer: 1 },
+        { id: 'mm2', q: '14² - 16 = ?', options: ['180', '196', '172', '184'], answer: 0 },
+        { id: 'mm3', q: '3x + 9 = 36, x = ?', options: ['7', '9', '11', '8'], answer: 1 },
+        { id: 'mm4', q: '√289 = ?', options: ['15', '19', '17', '21'], answer: 2 },
+        { id: 'mm5', q: '20% of 350 = ?', options: ['65', '70', '75', '60'], answer: 1 },
+        { id: 'mm6', q: '12² + 11 = ?', options: ['155', '145', '165', '153'], answer: 0 },
+        { id: 'mm7', q: '5x - 10 = 40, x = ?', options: ['8', '10', '12', '9'], answer: 1 },
+        { id: 'mm8', q: '√361 = ?', options: ['17', '18', '19', '21'], answer: 2 }
+      ],
+      hard: [
+        { id: 'mh1', q: 'Solve: 2⁵ + 3³ = ?', options: ['59', '61', '55', '67'], answer: 0 },
+        { id: 'mh2', q: 'Derivative of x³ at x = 2 is:', options: ['6', '8', '12', '18'], answer: 2 },
+        { id: 'mh3', q: 'log₁₀(10000) + 2³ = ?', options: ['10', '12', '14', '8'], answer: 1 },
+        { id: 'mh4', q: 'LCM of 18 and 24 is:', options: ['36', '48', '72', '96'], answer: 2 },
+        { id: 'mh5', q: 'Solve: 3⁴ - 4² = ?', options: ['65', '61', '69', '57'], answer: 0 },
+        { id: 'mh6', q: 'Derivative of 2x² at x = 3 is:', options: ['6', '12', '18', '9'], answer: 1 },
+        { id: 'mh7', q: 'log₂(64) + 5 = ?', options: ['9', '10', '11', '12'], answer: 2 },
+        { id: 'mh8', q: 'GCD of 48 and 72 is:', options: ['12', '18', '24', '36'], answer: 2 }
+      ]
+    };
+
+    const SCIENCE_BANK = [
+      { id: 's1', branch: 'Physics', q: 'Which law states that every action has an equal and opposite reaction?', options: ['Newton’s First Law', 'Newton’s Third Law', 'Hooke’s Law', 'Ohm’s Law'], answer: 1, explain: 'Newton’s Third Law describes paired interaction forces between two bodies.' },
+      { id: 's2', branch: 'Chemistry', q: 'What is the chemical symbol for Gold?', options: ['Go', 'Ag', 'Au', 'Gd'], answer: 2, explain: 'Au comes from the Latin word for gold, aurum.' },
+      { id: 's3', branch: 'Biology', q: 'Which organelle is primarily responsible for ATP synthesis in eukaryotes?', options: ['Ribosome', 'Golgi Apparatus', 'Mitochondrion', 'Lysosome'], answer: 2, explain: 'Mitochondria generate most of the cell’s ATP via oxidative phosphorylation.' },
+      { id: 's4', branch: 'Physics', q: 'What is the approximate speed of light in a vacuum?', options: ['3 × 10⁸ m/s', '3 × 10⁶ m/s', '1.5 × 10⁸ m/s', '9.8 m/s'], answer: 0, explain: 'Light travels at roughly 299,792,458 m/s (≈ 3 × 10⁸ m/s) in a vacuum.' },
+      { id: 's5', branch: 'Chemistry', q: 'What is the pH value of pure neutral water at 25°C?', options: ['5', '7', '9', '1'], answer: 1, explain: 'A pH of 7 is neutral, below 7 is acidic, and above 7 is basic.' },
+      { id: 's6', branch: 'Biology', q: 'Which blood cells help fight infections in the human body?', options: ['Red blood cells', 'White blood cells', 'Platelets', 'Plasma cells'], answer: 1, explain: 'White blood cells (leukocytes) are core defenders of the immune system.' },
+      { id: 's7', branch: 'Physics', q: 'What is the SI unit of electrical resistance?', options: ['Volt', 'Ampere', 'Ohm', 'Watt'], answer: 2, explain: 'Resistance is measured in Ohms (Ω), defined as volts per ampere.' },
+      { id: 's8', branch: 'Chemistry', q: 'Which gas makes up roughly 78% of Earth’s atmosphere?', options: ['Oxygen', 'Carbon Dioxide', 'Nitrogen', 'Argon'], answer: 2, explain: 'Nitrogen (N₂) is the most abundant gas in Earth’s atmosphere.' },
+      { id: 's9', branch: 'Biology', q: 'What pigment absorbs sunlight during photosynthesis?', options: ['Melanin', 'Chlorophyll', 'Hemoglobin', 'Keratin'], answer: 1, explain: 'Chlorophyll absorbs light energy in plant chloroplasts.' }
+    ];
+
+    const TASK_META = {
+      quiz: { name: 'Quiz Arena', reward: '+15 Coins', icon: 'zap' },
+      math: { name: 'Math Challenge', reward: '+10 to +20 Coins', icon: 'calculator' },
+      science: { name: 'Science Lab', reward: '+10 Coins', icon: 'flask-conical' },
+      daily: { name: 'Daily Bonus', reward: '20–200 Coins', icon: 'gift' }
+    };
+
+    function getDefaultState() {
+      return {
+        isAuthenticated: false,
+        isGuest: false,
+        hasEnteredApp: false,
+        user: {
+          username: 'Guest Explorer',
+          email: '',
+          avatar: 'https://placehold.co/120x120/22263B/BBA7FF?text=TN',
+          memberSince: new Date().toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })
+        },
+        coins: 25,
+        totalEarned: 25,
+        streakDay: 0,
+        lastCheckInDate: null,
+        taskCompletionsByUser: {},
+        seenQuestions: {
+          quiz: [],
+          math_easy: [],
+          math_medium: [],
+          math_hard: [],
+          science: []
+        },
+        lastResetDate: getLocalTodayKey(),
+        transactions: [
+          {
+            id: 'tx-welcome',
+            title: 'Starter Welcome Bonus',
+            source: 'TaskNova Onboarding',
+            detail: 'First-time prototype credit',
+            amount: 25,
+            date: new Date().toLocaleString()
+          }
+        ],
+        settings: {
+          notifications: true,
+          soundEffects: true
+        }
+      };
+    }
+
+    function getUserKey() {
+      const email = (state?.user?.email || '').trim().toLowerCase();
+      if (email) return `user:${email}`;
+      return 'guest:local';
+    }
+
+    function isTaskLockedToday(taskId) {
+      if (!TASK_IDS.includes(taskId)) return false;
+      const uKey = getUserKey();
+      const map = state.taskCompletionsByUser?.[uKey] || {};
+      return map[taskId] === getLocalTodayKey();
+    }
+
+    function markTaskCompletedToday(taskId) {
+      if (!TASK_IDS.includes(taskId)) return false;
+      const uKey = getUserKey();
+      if (!state.taskCompletionsByUser || typeof state.taskCompletionsByUser !== 'object') {
+        state.taskCompletionsByUser = {};
+      }
+      if (!state.taskCompletionsByUser[uKey]) state.taskCompletionsByUser[uKey] = {};
+      const today = getLocalTodayKey();
+      if (state.taskCompletionsByUser[uKey][taskId] === today) {
+        return false;
+      }
+      state.taskCompletionsByUser[uKey][taskId] = today;
+      if (taskId === 'daily') state.lastCheckInDate = today;
+      saveState();
+      return true;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const def = getDefaultState();
+        if (!raw) return def;
+        const parsed = JSON.parse(raw);
+        return {
+          ...def,
+          ...parsed,
+          user: { ...def.user, ...(parsed.user || {}) },
+          taskCompletionsByUser: parsed.taskCompletionsByUser && typeof parsed.taskCompletionsByUser === 'object' ? parsed.taskCompletionsByUser : {},
+          seenQuestions: { ...def.seenQuestions, ...(parsed.seenQuestions || {}) },
+          settings: { ...def.settings, ...(parsed.settings || {}) },
+          transactions: Array.isArray(parsed.transactions) ? parsed.transactions : def.transactions
+        };
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    let state = loadState();
+    let currentTab = 'home';
+    let activeTask = null;
+    let quizTimerId = null;
+    let lockedModalTimerId = null;
+    let globalTickerId = null;
+    let toastTimerId = null;
+    let splashTimerId = null;
+    let isBooted = false;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Storage save failed:', e);
+      }
+    }
+
+    const session = {
+      quiz: { deck: [], idx: 0, score: 0, selected: null, revealed: false, timeLeft: 20, finished: false },
+      math: { level: 'easy', deck: [], idx: 0, score: 0, selected: null, revealed: false, finished: false },
+      science: { filter: 'All', deck: [], idx: 0, score: 0, selected: null, revealed: false, finished: false }
+    };
+
+    function seededShuffle(items, seedStr) {
+      let hash = 2166136261;
+      for (let i = 0; i < seedStr.length; i++) {
+        hash ^= seedStr.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      const nextRand = () => {
+        hash += 0x6D2B79F5;
+        let t = hash;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+      const arr = [...items];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(nextRand() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function buildUniqueDeck(pool, seenKey, count) {
+      const userKey = `${getUserKey()}|${getLocalTodayKey()}|${seenKey}`;
+      const seenList = Array.isArray(state.seenQuestions[seenKey]) ? state.seenQuestions[seenKey] : [];
+      const seenSet = new Set(seenList);
+
+      let unseen = pool.filter(item => !seenSet.has(item.id));
+      if (unseen.length < count) {
+        state.seenQuestions[seenKey] = [];
+        unseen = [...pool];
+      }
+
+      const deck = seededShuffle(unseen, userKey).slice(0, Math.min(count, unseen.length));
+      const updated = new Set(state.seenQuestions[seenKey]);
+      deck.forEach(q => updated.add(q.id));
+      state.seenQuestions[seenKey] = Array.from(updated);
+      saveState();
+      return deck;
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const root = document.getElementById('toastRoot');
+      if (!root) return;
+      const colors = {
+        success: 'border-emerald-400/40 bg-[#132925]/95 text-emerald-200',
+        error: 'border-rose-400/40 bg-[#2D1622]/95 text-rose-200',
+        info: 'border-[#42C9E9]/40 bg-[#191D30]/95 text-[#E5E8FF]'
+      };
+      root.innerHTML = `
+        <div class="animate-toast glass-card px-4 py-3 text-xs font-semibold flex items-center justify-center gap-2 border ${colors[type] || colors.info} shadow-xl">
+          <span>${escapeHtml(message)}</span>
+        </div>
+      `;
+      clearTimeout(toastTimerId);
+      toastTimerId = setTimeout(() => {
+        if (root) root.innerHTML = '';
+      }, 3000);
+    }
+
+    function showModal(title, bodyHtml, onClose) {
+      if (lockedModalTimerId) {
+        clearInterval(lockedModalTimerId);
+        lockedModalTimerId = null;
+      }
+      const root = document.getElementById('modalRoot');
+      root.classList.remove('hidden');
+      root.innerHTML = `
+        <div class="glass-card-strong w-full max-w-[380px] p-5 space-y-4 animate-screen">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold text-white">${escapeHtml(title)}</h3>
+            <button type="button" id="modalCloseBtn" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-[#A9AFC5]">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="text-xs text-[#A9AFC5] leading-relaxed">${bodyHtml}</div>
+        </div>
+      `;
+      refreshIcons();
+      const close = () => {
+        if (lockedModalTimerId) {
+          clearInterval(lockedModalTimerId);
+          lockedModalTimerId = null;
+        }
+        root.classList.add('hidden');
+        root.innerHTML = '';
+        if (onClose) onClose();
+      };
+      document.getElementById('modalCloseBtn').onclick = close;
+      root.onclick = (e) => { if (e.target === root) close(); };
+    }
+
+    function closeModal() {
+      if (lockedModalTimerId) {
+        clearInterval(lockedModalTimerId);
+        lockedModalTimerId = null;
+      }
+      const root = document.getElementById('modalRoot');
+      root.classList.add('hidden');
+      root.innerHTML = '';
+    }
+
+    function showTaskLockedModal(taskId) {
+      const meta = TASK_META[taskId] || { name: 'This Task' };
+      const initialCountdown = getTimeUntilTomorrow();
+      showToast(`${meta.name} completed today. Resets tomorrow in ${initialCountdown}`, 'info');
+      showModal(
+        'Completed for Today',
+        `
+          <div class="space-y-3.5 text-center py-1">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-[#F4C66B]/15 border border-[#F4C66B]/35 flex items-center justify-center text-[#F4C66B]">
+              <i data-lucide="lock" class="w-5 h-5"></i>
+            </div>
+            <p class="text-xs text-[#A9AFC5]">
+              You have already completed <strong class="text-white">${escapeHtml(meta.name)}</strong> today. To keep rewards fair, it is locked until midnight.
+            </p>
+            <div class="rounded-xl p-3 bg-[#101322] border border-[#42C9E9]/30">
+              <div class="text-[10px] uppercase tracking-wider text-[#BBA7FF] font-semibold">Available Tomorrow at 00:00</div>
+              <div id="modalCountdown" class="text-2xl font-black text-[#42C9E9] tracking-widest mt-1 font-mono">${initialCountdown}</div>
+            </div>
+            <button type="button" onclick="closeModal()" class="btn-aurora w-full py-2.5 rounded-xl text-xs">Got It</button>
+          </div>
+        `
+      );
+      lockedModalTimerId = setInterval(() => {
+        const el = document.getElementById('modalCountdown');
+        if (!el) {
+          clearInterval(lockedModalTimerId);
+          lockedModalTimerId = null;
+          return;
+        }
+        el.textContent = getTimeUntilTomorrow();
+      }, 1000);
+    }
+
+    function awardCoins(amount, title, source, detail) {
+      const safeAmount = Math.max(0, Math.floor(Number(amount) || 0));
+      if (safeAmount <= 0) return;
+      const txId = `tx-${getLocalTodayKey()}-${source.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${getUserKey()}`;
+      if (state.transactions.some(t => t.id === txId)) {
+        return;
+      }
+      state.coins += safeAmount;
+      state.totalEarned += safeAmount;
+      state.transactions.unshift({
+        id: txId,
+        title,
+        source,
+        detail,
+        amount: safeAmount,
+        date: new Date().toLocaleString()
+      });
+      if (state.transactions.length > 50) {
+        state.transactions = state.transactions.slice(0, 50);
+      }
+      saveState();
+    }
+
+    function validateHumanEmail(email) {
+      const clean = String(email || '').trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(clean)) {
+        return { ok: false, msg: 'Please enter a valid email address.' };
+      }
+      const domain = clean.split('@')[1] || '';
+      if (BLOCKED_TEMP_KEYWORDS.some(k => domain.includes(k))) {
+        return { ok: false, msg: 'Temporary or disposable emails are blocked. Use a genuine personal email.' };
+      }
+      if (!ALLOWED_EMAIL_DOMAINS.includes(domain)) {
+        return { ok: false, msg: 'Please use a trusted human email provider (Gmail, Outlook, Yahoo, iCloud, Proton, etc.).' };
+      }
+      return { ok: true, email: clean };
+    }
+
+    function clearQuizTimer() {
+      if (quizTimerId) {
+        clearInterval(quizTimerId);
+        quizTimerId = null;
+      }
+    }
+
+    function startQuizTimer() {
+      clearQuizTimer();
+      quizTimerId = setInterval(() => {
+        if (currentTab !== 'tasks' || activeTask !== 'quiz' || session.quiz.revealed || session.quiz.finished) return;
+        session.quiz.timeLeft -= 1;
+        if (session.quiz.timeLeft <= 0) {
+          session.quiz.timeLeft = 0;
+          session.quiz.revealed = true;
+          showToast('Time up! Review the answer to continue.', 'info');
+        }
+        render();
+      }, 1000);
+    }
+
+    function startGlobalCountdownTicker() {
+      if (globalTickerId) clearInterval(globalTickerId);
+      globalTickerId = setInterval(() => {
+        const today = getLocalTodayKey();
+        if (state.lastResetDate !== today) {
+          state.lastResetDate = today;
+          saveState();
+          render();
+          showToast('New day started! All daily tasks are unlocked.', 'success');
+          return;
+        }
+        const t = getTimeUntilTomorrow();
+        document.querySelectorAll('[data-tomorrow-countdown]').forEach(el => {
+          el.textContent = t;
+        });
+      }, 1000);
+    }
+
+    function navigate(tab, taskId = null) {
+      clearQuizTimer();
+      currentTab = tab;
+      activeTask = taskId;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function exitTask() {
+      clearQuizTimer();
+      activeTask = null;
+      render();
+    }
+
+    function updateNavBar() {
+      const nav = document.getElementById('bottomNav');
+      if (!state.hasEnteredApp) {
+        nav.classList.add('hidden');
+        return;
+      }
+      nav.classList.remove('hidden');
+      ['home', 'tasks', 'wallet', 'profile'].forEach(key => {
+        const badge = document.querySelector(`[data-badge="${key}"]`);
+        const label = document.querySelector(`[data-label="${key}"]`);
+        const isActive = currentTab === key;
+        if (badge) badge.classList.toggle('active', isActive);
+        if (label) {
+          label.className = isActive
+            ? 'text-[10px] font-bold tracking-wide text-[#42C9E9]'
+            : 'text-[10px] font-semibold tracking-wide text-[#A9AFC5]';
+        }
+      });
+    }
+
+    function renderWelcome() {
+      return `
+        <section class="animate-screen px-5 pt-8 pb-10 min-h-dvh flex flex-col justify-between space-y-6">
+          <div class="space-y-5">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl glass-card-strong flex items-center justify-center border border-[#9875FF]/40">
+                  <svg viewBox="0 0 36 36" class="w-6 h-6" fill="none">
+                    <path d="M18 4L30 11V25L18 32L6 25V11L18 4Z" stroke="#9875FF" stroke-width="2.2" fill="rgba(152,117,255,0.16)"/>
+                    <path d="M18 10L20.8 15.8L26.5 18L20.8 20.2L18 26L15.2 20.2L9.5 18L15.2 15.8L18 10Z" fill="#42C9E9"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-base font-black tracking-tight">TASK<span class="text-[#42C9E9]">NOVA</span></div>
+                  <div class="text-[10px] text-[#BBA7FF] font-semibold uppercase tracking-widest">Version 1.0</div>
+                </div>
+              </div>
+              <span class="text-[10px] px-2.5 py-1 rounded-full bg-[#F4C66B]/15 text-[#F4C66B] border border-[#F4C66B]/30 font-bold">AURORA</span>
+            </div>
+
+            <div class="glass-card-strong p-5 relative overflow-hidden">
+              <div class="flex items-center justify-between gap-3">
+                <div class="space-y-2 z-10">
+                  <h1 class="text-2xl font-black leading-tight text-white">Earn Rewards<br/>Through <span class="text-[#42C9E9]">Activities.</span></h1>
+                  <p class="text-xs text-[#A9AFC5] leading-relaxed">Complete daily quizzes, math duels, and science labs to grow your TaskNova coin balance.</p>
+                </div>
+                <div class="w-20 h-20 shrink-0 animate-float flex items-center justify-center rounded-2xl bg-[#9875FF]/15 border border-[#42C9E9]/35">
+                  <div class="w-12 h-12 rounded-full coin-orb flex items-center justify-center text-[#101322] font-black text-lg">N</div>
+                </div>
+              </div>
+            </div>
+
+            <form id="authForm" novalidate class="glass-card p-5 space-y-3.5">
+              <div class="flex items-center justify-between">
+                <h2 class="text-sm font-extrabold text-white">Sign In / Create Account</h2>
+                <span class="text-[10px] text-[#42C9E9] font-semibold">Human Verified</span>
+              </div>
+
+              <div class="space-y-1">
+                <label class="text-[11px] font-semibold text-[#A9AFC5]" for="authName">Full Name / Username</label>
+                <input id="authName" type="text" placeholder="e.g. Aarav Sharma" class="aurora-input w-full rounded-xl px-3.5 py-2.5 text-xs" />
+              </div>
+
+              <div class="space-y-1">
+                <label class="text-[11px] font-semibold text-[#A9AFC5]" for="authEmail">Personal Email (No temp mails)</label>
+                <input id="authEmail" type="email" placeholder="you@gmail.com" class="aurora-input w-full rounded-xl px-3.5 py-2.5 text-xs" />
+              </div>
+
+              <div class="space-y-1">
+                <label class="text-[11px] font-semibold text-[#A9AFC5]" for="authPassword">Password</label>
+                <input id="authPassword" type="password" placeholder="Minimum 6 characters" class="aurora-input w-full rounded-xl px-3.5 py-2.5 text-xs" />
+              </div>
+
+              <label class="flex items-start gap-2.5 p-3 rounded-xl bg-white/[0.04] border border-white/10 cursor-pointer select-none">
+                <input id="humanCheck" type="checkbox" class="mt-0.5 w-4 h-4 accent-[#42C9E9] rounded" />
+                <span class="text-[11px] text-[#A9AFC5] leading-snug">
+                  I verify that I am a <strong class="text-white">real human user</strong> and I am using a genuine email address (not a bot or temporary mail).
+                </span>
+              </label>
+
+              <p id="authError" class="hidden text-[11px] font-semibold text-rose-300 bg-rose-500/10 border border-rose-400/25 rounded-xl px-3 py-2"></p>
+
+              <button type="submit" id="authSubmitBtn" class="btn-aurora w-full py-3 rounded-xl text-xs tracking-wide">
+                Continue with Account
+              </button>
+            </form>
+          </div>
+
+          <div class="space-y-3">
+            <div class="rounded-2xl p-3.5 bg-[#F4C66B]/10 border border-[#F4C66B]/30 flex items-start gap-2.5">
+              <i data-lucide="shield-alert" class="w-4 h-4 text-[#F4C66B] shrink-0 mt-0.5"></i>
+              <p class="text-[11px] text-[#F4C66B]/95 leading-relaxed">
+                <strong>Important Notice:</strong> Login with a verified account is <strong>compulsory</strong> to redeem rewards from your balance when future payouts launch.
+              </p>
+            </div>
+
+            <button type="button" id="skipAuthBtn" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-[#A9AFC5] hover:text-white transition">
+              Skip for Now (Explore as Guest)
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderHome() {
+      const doneQuiz = isTaskLockedToday('quiz');
+      const doneMath = isTaskLockedToday('math');
+      const doneScience = isTaskLockedToday('science');
+      const doneDaily = isTaskLockedToday('daily');
+      const doneCount = (doneQuiz ? 1 : 0) + (doneMath ? 1 : 0) + (doneScience ? 1 : 0) + (doneDaily ? 1 : 0);
+      const pct = Math.round((doneCount / 4) * 100);
+      const firstName = escapeHtml((state.user.username || 'Explorer').split(' ')[0]);
+      const countdown = getTimeUntilTomorrow();
+
+      return `
+        <section class="animate-screen px-4 pt-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <img src="${escapeHtml(state.user.avatar)}" onerror="this.src='https://placehold.co/96x96/22263B/BBA7FF?text=TN'" alt="Avatar" class="w-10 h-10 rounded-full object-cover border border-[#9875FF]/50" />
+              <div>
+                <p class="text-[11px] text-[#A9AFC5]">Welcome back,</p>
+                <h1 class="text-sm font-extrabold text-white flex items-center gap-1.5">
+                  ${firstName}
+                  ${state.isGuest ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-white/10 text-[#BBA7FF]">GUEST</span>' : ''}
+                </h1>
+              </div>
+            </div>
+            <button type="button" onclick="showModal('Notifications', '<p>Complete all 4 daily activities each day. Completed tasks unlock automatically tomorrow at 00:00.</p>')" class="p-2.5 rounded-xl glass-card text-[#BBA7FF] hover:text-white relative">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+              <span class="w-2 h-2 rounded-full bg-[#42C9E9] absolute top-2 right-2"></span>
+            </button>
+          </div>
+
+          <div class="glass-card-strong p-5 relative overflow-hidden">
+            <div class="flex items-center justify-between">
+              <div class="space-y-1">
+                <p class="text-[11px] uppercase tracking-wider text-[#BBA7FF] font-semibold">Total Coin Balance</p>
+                <div class="flex items-center gap-2">
+                  <div class="w-7 h-7 rounded-full coin-orb flex items-center justify-center text-[#101322] font-black text-xs">N</div>
+                  <span class="text-3xl font-black tracking-tight text-white">${state.coins.toLocaleString()}</span>
+                </div>
+                <p class="text-[10px] text-[#A9AFC5]">Prototype balance • Safely saved in app</p>
+              </div>
+              <button type="button" onclick="navigate('wallet')" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-bold text-[#42C9E9]">
+                Wallet →
+              </button>
+            </div>
+
+            <div class="mt-4 pt-3.5 border-t border-white/10 space-y-1.5">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-[#A9AFC5] font-medium">Daily Progress</span>
+                <span class="text-[#42C9E9] font-bold">${doneCount}/4 Activities (${pct}%)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-[#101322] overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%; background: linear-gradient(90deg, #9875FF, #42C9E9);"></div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" onclick="startTask('daily')" class="w-full text-left glass-card p-4 border ${doneDaily ? 'task-locked opacity-90' : 'border-[#F4C66B]/30 hover:border-[#F4C66B]/60'} flex items-center justify-between transition">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl ${doneDaily ? 'bg-white/5 text-[#A9AFC5]' : 'bg-[#F4C66B]/15 border border-[#F4C66B]/35 text-[#F4C66B]'} flex items-center justify-center">
+                <i data-lucide="${doneDaily ? 'lock' : 'calendar-check-2'}" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h2 class="text-xs font-extrabold text-white">7-Day Daily Check-In</h2>
+                <p class="text-[11px] text-[#A9AFC5]">
+                  ${doneDaily ? `Resets tomorrow in <span class="text-[#42C9E9] font-mono font-bold" data-tomorrow-countdown>${countdown}</span>` : 'Earn <strong class="text-[#F4C66B]">20 → 200 coins</strong> (+30/day)'}
+                </p>
+              </div>
+            </div>
+            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full ${doneDaily ? 'bg-white/10 text-[#A9AFC5]' : 'bg-[#F4C66B] text-[#101322]'}">
+              ${doneDaily ? 'Locked' : 'Claim'}
+            </span>
+          </button>
+
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#BBA7FF]">Today's Activities</h2>
+              <button type="button" onclick="navigate('tasks')" class="text-[11px] font-semibold text-[#42C9E9]">View All</button>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5">
+              ${[
+                { id: 'quiz', label: 'Quiz Arena', reward: '+15 Coins', icon: 'zap', color: 'bg-[#9875FF]/20 text-[#BBA7FF]', locked: doneQuiz },
+                { id: 'math', label: 'Math Duel', reward: '+10-20', icon: 'calculator', color: 'bg-[#42C9E9]/20 text-[#42C9E9]', locked: doneMath },
+                { id: 'science', label: 'Science Lab', reward: '+10 Coins', icon: 'flask-conical', color: 'bg-emerald-500/20 text-emerald-300', locked: doneScience }
+              ].map(c => `
+                <button type="button" onclick="startTask('${c.id}')" class="glass-card p-3 text-center space-y-1.5 transition ${c.locked ? 'task-locked opacity-80' : 'hover:border-[#9875FF]/60'}">
+                  <div class="w-9 h-9 mx-auto rounded-xl flex items-center justify-center ${c.locked ? 'bg-white/10 text-[#A9AFC5]' : c.color}">
+                    <i data-lucide="${c.locked ? 'lock' : c.icon}" class="w-4 h-4"></i>
+                  </div>
+                  <div class="text-[11px] font-bold text-white">${c.label}</div>
+                  ${c.locked
+                    ? `<div class="text-[9px] text-[#42C9E9] font-mono font-bold" data-tomorrow-countdown>${countdown}</div>`
+                    : `<div class="text-[10px] text-[#F4C66B] font-semibold">${c.reward}</div>`
+                  }
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#BBA7FF]">Recent Activity</h2>
+            <div class="space-y-2">
+              ${state.transactions.slice(0, 3).map(tx => `
+                <div class="glass-card p-3 flex items-center justify-between">
+                  <div>
+                    <div class="text-xs font-bold text-white">${escapeHtml(tx.title)}</div>
+                    <div class="text-[10px] text-[#A9AFC5]">${escapeHtml(tx.source)}</div>
+                  </div>
+                  <div class="text-xs font-extrabold text-[#F4C66B]">+${tx.amount}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderTasksHub() {
+      const countdown = getTimeUntilTomorrow();
+      const cards = [
+        { id: 'quiz', title: 'Quiz Arena', desc: 'Daily 5-question timed tech quiz (non-repeating).', reward: '+15 Coins', icon: 'zap', color: 'text-[#BBA7FF] bg-[#9875FF]/20', done: isTaskLockedToday('quiz') },
+        { id: 'math', title: 'Math Challenge', desc: 'Easy, Medium & Hard speed questions.', reward: '+10 to +20', icon: 'calculator', color: 'text-[#42C9E9] bg-[#42C9E9]/20', done: isTaskLockedToday('math') },
+        { id: 'science', title: 'Science Lab', desc: 'Physics, Chemistry & Biology with explanations.', reward: '+10 Coins', icon: 'flask-conical', color: 'text-emerald-300 bg-emerald-500/20', done: isTaskLockedToday('science') },
+        { id: 'daily', title: 'Daily Bonus', desc: '7-day evenly spaced check-in rewards (20–200).', reward: 'Up to 200', icon: 'gift', color: 'text-[#F4C66B] bg-[#F4C66B]/20', done: isTaskLockedToday('daily') }
+      ];
+
+      return `
+        <section class="animate-screen px-4 pt-5 space-y-4">
+          <div>
+            <h1 class="text-xl font-black text-white">Task Activities</h1>
+            <p class="text-xs text-[#A9AFC5]">Each task can be completed once per day and unlocks tomorrow at 00:00.</p>
+          </div>
+          <div class="space-y-3">
+            ${cards.map(c => `
+              <button type="button" onclick="startTask('${c.id}')" class="w-full text-left glass-card p-4 flex items-center justify-between gap-3 transition ${c.done ? 'task-locked opacity-90' : 'hover:border-[#9875FF]/50'}">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${c.done ? 'bg-white/10 text-[#A9AFC5]' : c.color}">
+                    <i data-lucide="${c.done ? 'lock' : c.icon}" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <h2 class="text-sm font-extrabold text-white">${c.title}</h2>
+                      ${c.done ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">DONE</span>' : ''}
+                    </div>
+                    ${c.done
+                      ? `<p class="text-[11px] text-[#42C9E9] mt-0.5 font-medium">Available tomorrow in <span class="font-mono font-bold" data-tomorrow-countdown>${countdown}</span></p>`
+                      : `<p class="text-[11px] text-[#A9AFC5] mt-0.5">${c.desc}</p>`
+                    }
+                  </div>
+                </div>
+                <span class="text-[10px] font-bold ${c.done ? 'text-[#A9AFC5]' : 'text-[#F4C66B]'} whitespace-nowrap">
+                  ${c.done ? 'Locked' : c.reward}
+                </span>
+              </button>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderQuizTask() {
+      const s = session.quiz;
+      const deck = s.deck.length ? s.deck : QUIZ_BANK.slice(0, 5);
+      if (s.finished) {
+        return `
+          <section class="animate-screen px-4 pt-5 space-y-4">
+            <div class="glass-card-strong p-6 text-center space-y-3">
+              <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300">
+                <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+              </div>
+              <h1 class="text-xl font-extrabold">Quiz Arena Completed!</h1>
+              <p class="text-sm text-[#A9AFC5]">Score: <strong class="text-white">${s.score} / ${deck.length}</strong></p>
+              <p class="text-xs text-[#42C9E9]">${s.score >= 3 ? '+15 Coins credited to your Wallet!' : 'Daily attempt finished. Come back tomorrow for new questions!'}</p>
+              <div class="rounded-xl p-3 bg-[#101322] border border-white/10">
+                <div class="text-[10px] uppercase tracking-wider text-[#BBA7FF] font-semibold">Next Quiz Unlocks Tomorrow</div>
+                <div class="text-lg font-black text-[#42C9E9] font-mono mt-0.5" data-tomorrow-countdown>${getTimeUntilTomorrow()}</div>
+              </div>
+              <button type="button" onclick="exitTask()" class="w-full py-2.5 rounded-xl btn-aurora text-xs">Back to Tasks</button>
+            </div>
+          </section>
+        `;
+      }
+
+      const item = deck[s.idx];
+      return `
+        <section class="animate-screen px-4 pt-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <button type="button" onclick="exitTask()" class="text-xs font-semibold text-[#A9AFC5] hover:text-white flex items-center gap-1">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i> Tasks
+            </button>
+            <span class="text-xs font-bold text-[#F4C66B]">${s.timeLeft}s</span>
+            <span class="text-xs font-semibold text-[#BBA7FF]">${s.idx + 1}/${deck.length}</span>
+          </div>
+          <div class="glass-card p-5 space-y-4">
+            <div class="w-full h-1.5 rounded-full bg-[#101322] overflow-hidden">
+              <div class="h-full rounded-full transition-all" style="width:${((s.idx + 1) / deck.length) * 100}%; background: linear-gradient(90deg, #9875FF, #42C9E9);"></div>
+            </div>
+            <h2 class="text-sm font-extrabold leading-relaxed">${escapeHtml(item.q)}</h2>
+            <div class="space-y-2">
+              ${item.options.map((opt, i) => {
+                let cls = 'bg-white/5 border-white/10 text-white hover:border-[#9875FF]/50';
+                if (s.revealed) {
+                  if (i === item.answer) cls = 'bg-emerald-500/20 border-emerald-400 text-emerald-200';
+                  else if (i === s.selected) cls = 'bg-rose-500/20 border-rose-400 text-rose-200';
+                }
+                return `<button type="button" onclick="submitAnswer('quiz', ${i})" class="w-full text-left px-4 py-3 rounded-xl border text-xs font-semibold transition ${cls}">${escapeHtml(opt)}</button>`;
+              }).join('')}
+            </div>
+            ${s.revealed ? `
+              <div class="p-3 rounded-xl bg-[#42C9E9]/10 border border-[#42C9E9]/30 text-[11px] text-[#E5E8FF]">${escapeHtml(item.explain)}</div>
+              <button type="button" onclick="nextQuizQuestion()" class="w-full py-3 rounded-xl btn-aurora text-xs">
+                ${s.idx + 1 >= deck.length ? 'Finish Quiz' : 'Next Question'}
+              </button>
+            ` : ''}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderMathTask() {
+      const s = session.math;
+      const bank = s.deck.length ? s.deck : MATH_BANKS[s.level].slice(0, 4);
+      if (s.finished) {
+        const rewardMap = { easy: 10, medium: 15, hard: 20 };
+        return `
+          <section class="animate-screen px-4 pt-5 space-y-4">
+            <div class="glass-card-strong p-6 text-center space-y-3">
+              <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300">
+                <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+              </div>
+              <h1 class="text-xl font-extrabold">Math Challenge Completed!</h1>
+              <p class="text-sm text-[#A9AFC5]">Level: <strong class="text-[#42C9E9] uppercase">${escapeHtml(s.level)}</strong> • Score: <strong class="text-white">${s.score}/${bank.length}</strong></p>
+              <p class="text-xs text-[#42C9E9]">${s.score >= 2 ? `+${rewardMap[s.level]} Coins credited to your Wallet!` : 'Daily attempt finished. Come back tomorrow!'}</p>
+              <div class="rounded-xl p-3 bg-[#101322] border border-white/10">
+                <div class="text-[10px] uppercase tracking-wider text-[#BBA7FF] font-semibold">Next Math Duel Unlocks Tomorrow</div>
+                <div class="text-lg font-black text-[#42C9E9] font-mono mt-0.5" data-tomorrow-countdown>${getTimeUntilTomorrow()}</div>
+              </div>
+              <button type="button" onclick="exitTask()" class="w-full py-2.5 rounded-xl btn-aurora text-xs">Back to Tasks</button>
+            </div>
+          </section>
+        `;
+      }
+      const item = bank[s.idx];
+      return `
+        <section class="animate-screen px-4 pt-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <button type="button" onclick="exitTask()" class="text-xs font-semibold text-[#A9AFC5] hover:text-white flex items-center gap-1">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i> Tasks
+            </button>
+            <div class="flex gap-1">
+              ${['easy', 'medium', 'hard'].map(lvl => `
+                <button type="button" onclick="setMathLevel('${lvl}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase ${s.level === lvl ? 'bg-[#42C9E9] text-[#101322]' : 'bg-white/5 text-[#A9AFC5]'}">${lvl}</button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="glass-card p-5 space-y-4">
+            <div class="text-[11px] font-semibold text-[#BBA7FF]">Question ${s.idx + 1} of ${bank.length}</div>
+            <h2 class="text-xl font-black text-center py-4">${escapeHtml(item.q)}</h2>
+            <div class="grid grid-cols-2 gap-2.5">
+              ${item.options.map((opt, i) => {
+                let cls = 'bg-white/5 border-white/10 text-white';
+                if (s.revealed) {
+                  if (i === item.answer) cls = 'bg-emerald-500/20 border-emerald-400 text-emerald-200';
+                  else if (i === s.selected) cls = 'bg-rose-500/20 border-rose-400 text-rose-200';
+                }
+                return `<button type="button" onclick="submitAnswer('math', ${i})" class="py-3.5 rounded-xl border text-sm font-bold transition ${cls}">${escapeHtml(opt)}</button>`;
+              }).join('')}
+            </div>
+            ${s.revealed ? `
+              <button type="button" onclick="nextMathQuestion()" class="w-full py-3 rounded-xl btn-aurora text-xs">
+                ${s.idx + 1 >= bank.length ? 'Finish Challenge' : 'Next Problem'}
+              </button>
+            ` : ''}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderScienceTask() {
+      const s = session.science;
+      const pool = s.filter === 'All' ? SCIENCE_BANK : SCIENCE_BANK.filter(x => x.branch === s.filter);
+      const items = s.deck.length ? s.deck : pool.slice(0, 3);
+      if (s.finished) {
+        return `
+          <section class="animate-screen px-4 pt-5 space-y-4">
+            <div class="glass-card-strong p-6 text-center space-y-3">
+              <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300">
+                <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+              </div>
+              <h1 class="text-xl font-extrabold">Science Lab Completed!</h1>
+              <p class="text-sm text-[#A9AFC5]">Score: <strong class="text-white">${s.score} / ${items.length}</strong></p>
+              <p class="text-xs text-[#42C9E9]">+10 Coins credited to your Wallet!</p>
+              <div class="rounded-xl p-3 bg-[#101322] border border-white/10">
+                <div class="text-[10px] uppercase tracking-wider text-[#BBA7FF] font-semibold">Next Lab Unlocks Tomorrow</div>
+                <div class="text-lg font-black text-[#42C9E9] font-mono mt-0.5" data-tomorrow-countdown>${getTimeUntilTomorrow()}</div>
+              </div>
+              <button type="button" onclick="exitTask()" class="w-full py-2.5 rounded-xl btn-aurora text-xs">Back to Tasks</button>
+            </div>
+          </section>
+        `;
+      }
+      const item = items[s.idx];
+
+      return `
+        <section class="animate-screen px-4 pt-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <button type="button" onclick="exitTask()" class="text-xs font-semibold text-[#A9AFC5] hover:text-white flex items-center gap-1">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i> Tasks
+            </button>
+            <div class="flex gap-1">
+              ${['All', 'Physics', 'Chemistry', 'Biology'].map(b => `
+                <button type="button" onclick="setScienceFilter('${b}')" class="px-2 py-1 rounded-lg text-[10px] font-bold ${s.filter === b ? 'bg-emerald-400 text-[#101322]' : 'bg-white/5 text-[#A9AFC5]'}">${b}</button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="glass-card p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold uppercase">${escapeHtml(item.branch)}</span>
+              <span class="text-[11px] font-semibold text-[#BBA7FF]">${s.idx + 1}/${items.length}</span>
+            </div>
+            <h2 class="text-sm font-extrabold leading-relaxed">${escapeHtml(item.q)}</h2>
+            <div class="space-y-2">
+              ${item.options.map((opt, i) => {
+                let cls = 'bg-white/5 border-white/10 text-white';
+                if (s.revealed) {
+                  if (i === item.answer) cls = 'bg-emerald-500/20 border-emerald-400 text-emerald-200';
+                  else if (i === s.selected) cls = 'bg-rose-500/20 border-rose-400 text-rose-200';
+                }
+                return `<button type="button" onclick="submitAnswer('science', ${i})" class="w-full text-left px-4 py-3 rounded-xl border text-xs font-semibold ${cls}">${escapeHtml(opt)}</button>`;
+              }).join('')}
+            </div>
+            ${s.revealed ? `
+              <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-400/30 text-[11px] text-emerald-100">${escapeHtml(item.explain)}</div>
+              <button type="button" onclick="nextScienceQuestion()" class="w-full py-3 rounded-xl btn-aurora text-xs">
+                ${s.idx + 1 >= items.length ? 'Finish Science Lab' : 'Next Lab Question'}
+              </button>
+            ` : ''}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderDailyBonusTask() {
+      const claimedToday = isTaskLockedToday('daily');
+      return `
+        <section class="animate-screen px-4 pt-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <button type="button" onclick="exitTask()" class="text-xs font-semibold text-[#A9AFC5] hover:text-white flex items-center gap-1">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i> Tasks
+            </button>
+            <span class="text-xs font-bold text-[#F4C66B]">Streak: ${state.streakDay} / 7</span>
+          </div>
+          <div class="glass-card-strong p-5 space-y-4">
+            <div>
+              <h1 class="text-lg font-black text-white">7-Day Daily Check-In</h1>
+              <p class="text-xs text-[#A9AFC5] mt-0.5">Evenly spaced rewards: +30 coins every day up to 200 coins.</p>
+            </div>
+            <div class="space-y-2">
+              ${DAILY_REWARDS.map((reward, idx) => {
+                const dayNum = idx + 1;
+                const isClaimed = idx < state.streakDay;
+                const isToday = !claimedToday && idx === state.streakDay;
+                return `
+                  <div class="flex items-center justify-between px-4 py-3 rounded-xl border ${isToday ? 'bg-[#F4C66B]/15 border-[#F4C66B]' : isClaimed ? 'bg-emerald-500/10 border-emerald-400/30' : 'bg-white/5 border-white/10'}">
+                    <div class="flex items-center gap-3">
+                      <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-black ${isClaimed ? 'bg-emerald-400 text-[#101322]' : isToday ? 'bg-[#F4C66B] text-[#101322]' : 'bg-white/10 text-[#A9AFC5]'}">${dayNum}</span>
+                      <span class="text-xs font-bold text-white">Day ${dayNum}</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-extrabold text-[#F4C66B]">+${reward} Coins</span>
+                      ${isClaimed ? '<span class="text-[10px] font-bold text-emerald-300">✓</span>' : isToday ? '<span class="text-[10px] font-bold text-[#F4C66B]">READY</span>' : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            ${claimedToday ? `
+              <div class="rounded-xl p-3 bg-[#101322] border border-[#42C9E9]/30 text-center">
+                <div class="text-[10px] uppercase tracking-wider text-[#BBA7FF] font-semibold">Next Check-In Tomorrow</div>
+                <div class="text-lg font-black text-[#42C9E9] font-mono mt-0.5" data-tomorrow-countdown>${getTimeUntilTomorrow()}</div>
+              </div>
+            ` : `
+              <button type="button" onclick="claimDailyBonus()" class="w-full py-3 rounded-xl text-xs font-extrabold btn-aurora">
+                Claim Day ${state.streakDay + 1} (+${DAILY_REWARDS[state.streakDay] || 200} Coins)
+              </button>
+            `}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderWallet() {
+      return `
+        <section class="animate-screen px-4 pt-5 space-y-4">
+          <h1 class="text-xl font-black text-white">My Wallet</h1>
+
+          <div class="glass-card-strong p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-[#BBA7FF] font-semibold">Available Balance</p>
+                <div class="flex items-center gap-2 mt-1">
+                  <div class="w-7 h-7 rounded-full coin-orb flex items-center justify-center text-[#101322] font-black text-xs">N</div>
+                  <span class="text-3xl font-black text-white">${state.coins.toLocaleString()}</span>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="text-[10px] text-[#A9AFC5]">Total Earned</p>
+                <p class="text-sm font-extrabold text-[#42C9E9]">${state.totalEarned.toLocaleString()}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#BBA7FF]">Redeem Rewards</h2>
+              <span class="text-[9px] px-2 py-0.5 rounded-full bg-[#F4C66B]/20 text-[#F4C66B] font-bold">COMING SOON</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5">
+              ${[
+                { name: 'UPI', icon: 'smartphone', color: 'text-[#42C9E9]' },
+                { name: 'Play Store', icon: 'play', color: 'text-emerald-300' },
+                { name: 'Redeem Code', icon: 'ticket', color: 'text-[#F4C66B]' }
+              ].map(opt => `
+                <button type="button" onclick="handleLockedPayoutClick('${opt.name}')" class="relative glass-card p-3 flex flex-col items-center gap-1.5 border border-white/10 opacity-85 hover:opacity-100 transition">
+                  <span class="absolute top-1.5 right-1.5 text-[#A9AFC5]"><i data-lucide="lock" class="w-3 h-3"></i></span>
+                  <div class="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center ${opt.color}">
+                    <i data-lucide="${opt.icon}" class="w-4 h-4"></i>
+                  </div>
+                  <span class="text-[10px] font-bold text-white text-center leading-tight">${opt.name}</span>
+                  <span class="text-[8px] font-bold text-[#F4C66B] uppercase tracking-wider">Soon</span>
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="rounded-xl p-3 bg-[#42C9E9]/10 border border-[#42C9E9]/25 text-[11px] text-[#E5E8FF] leading-relaxed">
+              <strong class="text-[#42C9E9]">Future Updates Coming Soon:</strong> Your coins are safely stored in your account. Keep earning daily and save your coins for upcoming reward redemptions!
+            </div>
+            <div class="rounded-xl p-3 bg-[#F4C66B]/10 border border-[#F4C66B]/25 text-[11px] text-[#F4C66B] leading-relaxed">
+              <strong>Important Notice:</strong> Prototype mode only. Real payments and withdrawals are not active yet. Verified account login will be compulsory to redeem rewards.
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#BBA7FF]">Transaction History</h2>
+            <div class="space-y-2">
+              ${state.transactions.length ? state.transactions.map(tx => `
+                <div class="glass-card p-3.5 flex items-center justify-between">
+                  <div>
+                    <div class="text-xs font-bold text-white">${escapeHtml(tx.title)}</div>
+                    <div class="text-[10px] text-[#A9AFC5]">${escapeHtml(tx.source)} • ${escapeHtml(tx.date)}</div>
+                  </div>
+                  <span class="text-xs font-extrabold text-[#F4C66B]">+${tx.amount}</span>
+                </div>
+              `).join('') : '<div class="glass-card p-6 text-center text-xs text-[#A9AFC5]">No transactions yet.</div>'}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderProfile() {
+      return `
+        <section class="animate-screen px-4 pt-5 space-y-4">
+          <div class="glass-card-strong p-5 flex items-center gap-4">
+            <img src="${escapeHtml(state.user.avatar)}" onerror="this.src='https://placehold.co/120x120/22263B/BBA7FF?text=TN'" alt="Profile" class="w-16 h-16 rounded-2xl object-cover border-2 border-[#9875FF]/60" />
+            <div class="flex-1 min-w-0">
+              <h1 class="text-base font-black text-white truncate">${escapeHtml(state.user.username)}</h1>
+              <p class="text-xs text-[#A9AFC5] truncate">${escapeHtml(state.user.email || 'Guest Mode (Not Signed In)')}</p>
+              <span class="inline-block mt-1.5 text-[10px] px-2 py-0.5 rounded-full bg-[#42C9E9]/15 text-[#42C9E9] font-bold">Member since ${escapeHtml(state.user.memberSince)}</span>
+            </div>
+          </div>
+
+          <div class="glass-card divide-y divide-white/10">
+            <button type="button" onclick="openEditProfileModal()" class="w-full px-4 py-3.5 flex items-center justify-between text-xs font-semibold hover:bg-white/5">
+              <span class="flex items-center gap-2.5"><i data-lucide="user-pen" class="w-4 h-4 text-[#BBA7FF]"></i> Edit Profile</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-[#A9AFC5]"></i>
+            </button>
+            <button type="button" onclick="showModal('Help & Support', '<p>This is TASKNOVA V1.0 (Dark Premium Neon Aurora prototype). Coins, daily locks, and progress are saved securely on this device.</p>')" class="w-full px-4 py-3.5 flex items-center justify-between text-xs font-semibold hover:bg-white/5">
+              <span class="flex items-center gap-2.5"><i data-lucide="help-circle" class="w-4 h-4 text-[#42C9E9]"></i> Help & Support</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-[#A9AFC5]"></i>
+            </button>
+            <button type="button" onclick="showModal('Privacy Policy', '<p>We block temporary/disposable emails to keep rewards fair. This prototype stores state locally in your browser without selling personal data.</p>')" class="w-full px-4 py-3.5 flex items-center justify-between text-xs font-semibold hover:bg-white/5">
+              <span class="flex items-center gap-2.5"><i data-lucide="shield" class="w-4 h-4 text-emerald-300"></i> Privacy Policy</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-[#A9AFC5]"></i>
+            </button>
+            <button type="button" onclick="showModal('Terms & Conditions', '<p>TaskNova V1.0 is a reward prototype. Real payouts (UPI, Play Store, Redeem Codes) will unlock in future updates with verified login required.</p>')" class="w-full px-4 py-3.5 flex items-center justify-between text-xs font-semibold hover:bg-white/5">
+              <span class="flex items-center gap-2.5"><i data-lucide="file-text" class="w-4 h-4 text-[#F4C66B]"></i> Terms & Conditions</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-[#A9AFC5]"></i>
+            </button>
+          </div>
+
+          <button type="button" onclick="logoutUser()" class="w-full py-3 rounded-xl bg-rose-500/15 border border-rose-400/30 text-rose-200 text-xs font-bold hover:bg-rose-500/25 transition">
+            ${state.isGuest ? 'Exit Guest & Sign In' : 'Log Out'}
+          </button>
+        </section>
+      `;
+    }
+
+    function render() {
+      const main = document.getElementById('mainContent');
+      if (!state.hasEnteredApp) {
+        main.innerHTML = renderWelcome();
+        updateNavBar();
+        bindAuthEvents();
+        refreshIcons();
+        return;
+      }
+      if (currentTab === 'home') main.innerHTML = renderHome();
+      else if (currentTab === 'tasks') {
+        if (activeTask === 'quiz') main.innerHTML = renderQuizTask();
+        else if (activeTask === 'math') main.innerHTML = renderMathTask();
+        else if (activeTask === 'science') main.innerHTML = renderScienceTask();
+        else if (activeTask === 'daily') main.innerHTML = renderDailyBonusTask();
+        else main.innerHTML = renderTasksHub();
+      } else if (currentTab === 'wallet') main.innerHTML = renderWallet();
+      else if (currentTab === 'profile') main.innerHTML = renderProfile();
+
+      updateNavBar();
+      refreshIcons();
+    }
+
+    function bindAuthEvents() {
+      const form = document.getElementById('authForm');
+      const skipBtn = document.getElementById('skipAuthBtn');
+      const errEl = document.getElementById('authError');
+
+      if (form) {
+        form.onsubmit = (e) => {
+          e.preventDefault();
+          const name = (document.getElementById('authName').value || '').trim();
+          const email = (document.getElementById('authEmail').value || '').trim();
+          const password = document.getElementById('authPassword').value || '';
+          const human = document.getElementById('humanCheck').checked;
+
+          const showErr = (m) => {
+            errEl.textContent = m;
+            errEl.classList.remove('hidden');
+          };
+
+          if (name.length < 2) return showErr('Please enter your name (at least 2 characters).');
+          const emailCheck = validateHumanEmail(email);
+          if (!emailCheck.ok) return showErr(emailCheck.msg);
+          if (password.length < 6) return showErr('Password must be at least 6 characters.');
+          if (!human) return showErr('Please tick the box to verify that you are human.');
+
+          errEl.classList.add('hidden');
+          state.isAuthenticated = true;
+          state.isGuest = false;
+          state.hasEnteredApp = true;
+          state.user.username = name;
+          state.user.email = emailCheck.email;
+          saveState();
+          showToast(`Welcome to TaskNova, ${name.split(' ')[0]}!`, 'success');
+          navigate('home');
+        };
+      }
+
+      if (skipBtn) {
+        skipBtn.onclick = () => {
+          state.isAuthenticated = false;
+          state.isGuest = true;
+          state.hasEnteredApp = true;
+          saveState();
+          showToast('Exploring as Guest. Login is required to redeem rewards.', 'info');
+          navigate('home');
+        };
+      }
+    }
+
+    function startTask(taskId) {
+      if (isTaskLockedToday(taskId)) {
+        showTaskLockedModal(taskId);
+        return;
+      }
+
+      clearQuizTimer();
+      if (taskId === 'quiz') {
+        const deck = buildUniqueDeck(QUIZ_BANK, 'quiz', 5);
+        session.quiz = { deck, idx: 0, score: 0, selected: null, revealed: false, timeLeft: 20, finished: false };
+        navigate('tasks', 'quiz');
+        startQuizTimer();
+        return;
+      }
+      if (taskId === 'math') {
+        const lvl = session.math.level || 'easy';
+        const deck = buildUniqueDeck(MATH_BANKS[lvl], `math_${lvl}`, 4);
+        session.math = { level: lvl, deck, idx: 0, score: 0, selected: null, revealed: false, finished: false };
+        navigate('tasks', 'math');
+        return;
+      }
+      if (taskId === 'science') {
+        const filter = session.science.filter || 'All';
+        const pool = filter === 'All' ? SCIENCE_BANK : SCIENCE_BANK.filter(x => x.branch === filter);
+        const deck = buildUniqueDeck(pool, 'science', Math.min(3, pool.length));
+        session.science = { filter, deck, idx: 0, score: 0, selected: null, revealed: false, finished: false };
+        navigate('tasks', 'science');
+        return;
+      }
+      if (taskId === 'daily') {
+        navigate('tasks', 'daily');
+      }
+    }
+
+    function submitAnswer(mode, idx) {
+      const s = session[mode];
+      if (s.revealed) return;
+      s.selected = idx;
+      s.revealed = true;
+
+      let correctIdx = 0;
+      if (mode === 'quiz') correctIdx = (s.deck.length ? s.deck : QUIZ_BANK)[s.idx].answer;
+      if (mode === 'math') correctIdx = (s.deck.length ? s.deck : MATH_BANKS[s.level])[s.idx].answer;
+      if (mode === 'science') {
+        const items = s.deck.length ? s.deck : (s.filter === 'All' ? SCIENCE_BANK : SCIENCE_BANK.filter(x => x.branch === s.filter));
+        correctIdx = items[s.idx].answer;
+      }
+      if (idx === correctIdx) s.score += 1;
+      render();
+    }
+
+    function nextQuizQuestion() {
+      const s = session.quiz;
+      const deck = s.deck.length ? s.deck : QUIZ_BANK.slice(0, 5);
+      if (s.idx + 1 >= deck.length) {
+        clearQuizTimer();
+        s.finished = true;
+        const isFirstCompletion = markTaskCompletedToday('quiz');
+        if (isFirstCompletion && s.score >= 3) {
+          awardCoins(15, 'Quiz Arena Daily Reward', 'Quiz Arena', `Scored ${s.score}/${deck.length}`);
+          showToast('Quiz cleared! +15 coins. Next quiz unlocks tomorrow.', 'success');
+        } else if (!isFirstCompletion) {
+          showToast('Already completed today. Resets tomorrow.', 'info');
+        } else {
+          showToast('Quiz finished for today. Come back tomorrow!', 'info');
+        }
+        render();
+        return;
+      }
+      s.idx += 1;
+      s.selected = null;
+      s.revealed = false;
+      s.timeLeft = 20;
+      render();
+      startQuizTimer();
+    }
+
+    function setMathLevel(lvl) {
+      const deck = buildUniqueDeck(MATH_BANKS[lvl], `math_${lvl}`, 4);
+      session.math = { level: lvl, deck, idx: 0, score: 0, selected: null, revealed: false, finished: false };
+      render();
+    }
+
+    function nextMathQuestion() {
+      const s = session.math;
+      const bank = s.deck.length ? s.deck : MATH_BANKS[s.level];
+      if (s.idx + 1 >= bank.length) {
+        s.finished = true;
+        const isFirstCompletion = markTaskCompletedToday('math');
+        if (isFirstCompletion && s.score >= 2) {
+          const rewardMap = { easy: 10, medium: 15, hard: 20 };
+          awardCoins(rewardMap[s.level], `Math Challenge (${s.level.toUpperCase()})`, 'Math Challenge', `Scored ${s.score}/${bank.length}`);
+          showToast(`Math Challenge complete! +${rewardMap[s.level]} coins. Unlocks tomorrow.`, 'success');
+        } else if (!isFirstCompletion) {
+          showToast('Already completed today. Resets tomorrow.', 'info');
+        } else {
+          showToast('Math Challenge finished for today. Come back tomorrow!', 'info');
+        }
+        render();
+        return;
+      }
+      s.idx += 1;
+      s.selected = null;
+      s.revealed = false;
+      render();
+    }
+
+    function setScienceFilter(branch) {
+      const pool = branch === 'All' ? SCIENCE_BANK : SCIENCE_BANK.filter(x => x.branch === branch);
+      const deck = buildUniqueDeck(pool, 'science', Math.min(3, pool.length));
+      session.science = { filter: branch, deck, idx: 0, score: 0, selected: null, revealed: false, finished: false };
+      render();
+    }
+
+    function nextScienceQuestion() {
+      const s = session.science;
+      const items = s.deck.length ? s.deck : SCIENCE_BANK.slice(0, 3);
+      if (s.idx + 1 >= items.length) {
+        s.finished = true;
+        const isFirstCompletion = markTaskCompletedToday('science');
+        if (isFirstCompletion) {
+          awardCoins(10, 'Science Lab Explorer', 'Science Lab', `Completed ${items.length} lab questions`);
+          showToast('Science Lab complete! +10 coins. Unlocks tomorrow.', 'success');
+        } else {
+          showToast('Already completed today. Resets tomorrow.', 'info');
+        }
+        render();
+        return;
+      }
+      s.idx += 1;
+      s.selected = null;
+      s.revealed = false;
+      render();
+    }
+
+    function claimDailyBonus() {
+      if (isTaskLockedToday('daily')) {
+        showTaskLockedModal('daily');
+        return;
+      }
+      const reward = DAILY_REWARDS[Math.min(state.streakDay, DAILY_REWARDS.length - 1)] || 200;
+      const isFirstCompletion = markTaskCompletedToday('daily');
+      if (!isFirstCompletion) {
+        showTaskLockedModal('daily');
+        return;
+      }
+      state.streakDay = Math.min(7, state.streakDay + 1);
+      saveState();
+      awardCoins(reward, `Daily Check-In (Day ${state.streakDay})`, 'Daily Bonus', 'Evenly spaced 7-day reward');
+      showToast(`Day ${state.streakDay} claimed! +${reward} coins. Next check-in tomorrow.`, 'success');
+      render();
+    }
+
+    function handleLockedPayoutClick(name) {
+      if (state.isGuest) {
+        showModal('Account Required', `<p><strong class="text-white">${escapeHtml(name)}</strong> redemption is <strong class="text-[#F4C66B]">Coming Soon</strong>.</p><p class="mt-2">Logging in with a verified account is <strong>compulsory</strong> to redeem rewards. Your coins stay safe until future updates release.</p>`);
+      } else {
+        showModal(`${name} – Coming Soon`, `<p>This payout option is currently locked for V1.0. Your coins remain safe in your TaskNova account—keep earning daily and save your coins for future updates!</p>`);
+      }
+    }
+
+    function openEditProfileModal() {
+      showModal('Edit Profile', `
+        <div class="space-y-3">
+          <input id="editNameInput" type="text" value="${escapeHtml(state.user.username)}" class="aurora-input w-full rounded-xl px-3 py-2.5 text-xs" placeholder="Username" />
+          <button type="button" onclick="saveProfileName()" class="btn-aurora w-full py-2.5 rounded-xl text-xs">Save Changes</button>
+        </div>
+      `);
+    }
+
+    function saveProfileName() {
+      const val = (document.getElementById('editNameInput')?.value || '').trim();
+      if (val.length < 2) return showToast('Enter a valid name.', 'error');
+      state.user.username = val;
+      saveState();
+      closeModal();
+      showToast('Profile updated!', 'success');
+      render();
+    }
+
+    function logoutUser() {
+      state.hasEnteredApp = false;
+      state.isAuthenticated = false;
+      state.isGuest = false;
+      saveState();
+      render();
+    }
+
+    function runSplashAndBoot() {
+      if (isBooted) return;
+      isBooted = true;
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => navigate(btn.dataset.nav));
+      });
+      render();
+      startGlobalCountdownTicker();
+
+      const bar = document.getElementById('splashBar');
+      const pctEl = document.getElementById('splashPercent');
+      const statusEl = document.getElementById('splashStatus');
+      const splash = document.getElementById('splashScreen');
+      let p = 0;
+
+      if (splashTimerId) clearInterval(splashTimerId);
+      splashTimerId = setInterval(() => {
+        p = Math.min(100, p + 12);
+        if (bar) bar.style.width = p + '%';
+        if (pctEl) pctEl.textContent = p + '%';
+        if (statusEl) {
+          if (p < 40) statusEl.textContent = 'Initializing Aurora engine...';
+          else if (p < 80) statusEl.textContent = 'Loading daily task locks...';
+          else statusEl.textContent = 'Ready!';
+        }
+        if (p >= 100) {
+          clearInterval(splashTimerId);
+          splashTimerId = null;
+          setTimeout(() => {
+            if (splash) {
+              splash.style.transition = 'opacity 0.35s ease';
+              splash.style.opacity = '0';
+              setTimeout(() => splash.remove(), 360);
+            }
+          }, 180);
+        }
+      }, 90);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', runSplashAndBoot, { once: true });
+    } else {
+      runSplashAndBoot();
+    }
+  </script>
+</body>
+</html>
+```
