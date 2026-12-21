@@ -1643,6 +1643,13 @@
     // Initialize Firebase
     const app = initializeApp(firebaseConfig);
     const analytics = getAnalytics(app);
+    firebase.auth().onAuthStateChanged(user => {
+  if (user) {
+    console.log('User logged in');
+  } else {
+    console.log('User logged out');
+  }
+});
   </script>
 </body>
 </html>
